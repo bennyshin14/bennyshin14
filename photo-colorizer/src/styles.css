@@ -1,0 +1,452 @@
+/* A photographer's gray card and a sheet of film. The page itself stays neutral, so
+   the photo's colors are judged correctly and are the only strong color in view. */
+:root {
+  --card: #9c9c9c;
+  --card-light: #b4b4b4;
+  --film: #0b0b0b;
+  --print: #e9e9e9;
+  --ink: #0b0b0b;
+  --gutter: clamp(16px, 4vw, 56px);
+  color: var(--ink);
+  background: var(--card);
+  font: 400 17px/1.5 'Archivo Variable', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 18px var(--gutter);
+}
+
+footer {
+  display: block;
+  font-size: 14px;
+}
+
+.brand {
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 19px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+main {
+  flex: 1;
+  padding: clamp(12px, 3vh, 40px) var(--gutter);
+}
+
+/* ---- Intro ---- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.pitch {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+h1 {
+  font-size: clamp(36px, 3.7vw, 60px);
+  line-height: 1;
+  font-weight: 850;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.4;
+  max-width: 30em;
+}
+
+.hint {
+  font-size: 15px;
+  max-width: 46em;
+}
+
+/* ---- Buttons ---- */
+
+button {
+  font: inherit;
+  font-weight: 650;
+  min-height: 48px;
+  padding: 10px 20px;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--card-light);
+}
+
+button.primary {
+  color: #fff;
+  background: var(--film);
+}
+
+button.primary:hover {
+  background: #2e2e2e;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.pitch .primary {
+  min-height: 60px;
+  padding: 14px 32px;
+  font-size: 20px;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+/* ---- Film sheet ---- */
+
+.sheet {
+  --rebate: clamp(12px, 1.6vw, 22px);
+  position: relative;
+  width: 100%;
+  padding: 0 var(--rebate);
+  background: var(--film);
+  color: var(--print);
+  /* Notch code: real sheet film has these cut into one corner so that it can be
+     identified by touch in the dark. */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 92px) 0,
+    calc(100% - 88px) 7px,
+    calc(100% - 78px) 7px,
+    calc(100% - 74px) 0,
+    calc(100% - 62px) 0,
+    calc(100% - 56px) 8px,
+    calc(100% - 50px) 0,
+    calc(100% - 38px) 0,
+    calc(100% - 34px) 7px,
+    calc(100% - 24px) 7px,
+    calc(100% - 20px) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.edge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 550;
+  font-stretch: 80%;
+  letter-spacing: 0.03em;
+}
+
+.edge-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edge-detail {
+  flex: none;
+}
+
+.exposure {
+  aspect-ratio: var(--ratio);
+  background: #1c1c1c;
+}
+
+/* ---- Compare ---- */
+
+.compare {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.compare-ready {
+  cursor: ew-resize;
+  /* Sideways drags move the divider; vertical ones still scroll the page. */
+  touch-action: pan-y;
+}
+
+.layer,
+.slot {
+  position: absolute;
+  inset: 0;
+}
+
+.layer img,
+.layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+
+.grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  background: #fff;
+  border-radius: 50%;
+}
+
+.divider:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.divider:focus-visible .grip {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+  box-shadow: 0 0 0 4px var(--ink);
+}
+
+/* ---- Working on a photo ---- */
+
+.work {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 24px;
+}
+
+.work .sheet {
+  --tall: max(280px, 100svh - 392px);
+  width: min(100%, calc(var(--tall) * var(--ratio) + 2 * var(--rebate)));
+  min-width: min(100%, 300px);
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 860px);
+}
+
+.status {
+  display: grid;
+  gap: 10px;
+}
+
+.status p:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.numbers,
+output {
+  font-variant-numeric: tabular-nums;
+}
+
+.wedge {
+  display: flex;
+  height: 40px;
+  border: 2px solid var(--film);
+}
+
+.wedge span {
+  position: relative;
+  flex: 1;
+}
+
+.wedge i {
+  position: absolute;
+  inset: 0;
+}
+
+.wedge-busy i {
+  animation: tone 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 70ms - 1.8s);
+}
+
+@keyframes tone {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.intensity {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-weight: 650;
+}
+
+.intensity input {
+  grid-column: 1 / -1;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.intensity input::-webkit-slider-runnable-track {
+  height: 28px;
+  background: var(--track);
+  border: 2px solid var(--film);
+}
+
+.intensity input::-moz-range-track {
+  height: 24px;
+  background: var(--track);
+  border: 2px solid var(--film);
+}
+
+.intensity input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 44px;
+  margin-top: -10px;
+  background: #fff;
+  border: 3px solid var(--film);
+}
+
+.intensity input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 44px;
+  background: #fff;
+  border: 3px solid var(--film);
+  border-radius: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 18px;
+  color: #fff;
+  background: var(--film);
+}
+
+.error > div {
+  flex: 1 1 260px;
+}
+
+.error p {
+  color: var(--print);
+}
+
+.error button {
+  color: var(--ink);
+  background: #fff;
+}
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #fff;
+  background: rgb(11 11 11 / 88%);
+  font-size: clamp(28px, 5vw, 60px);
+  font-weight: 850;
+  font-stretch: 112%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedge-busy i {
+    animation: none;
+    opacity: 0.5 !important;
+  }
+}
